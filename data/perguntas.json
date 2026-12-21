@@ -1,5 +1,16 @@
 [
-  {"id": 1, "topico": "pesquisa", "dificuldade": -1.0,
-   "texto": "Que estrutura usa a BFS?",
-   "opcoes": ["Fila", "Pilha", "Árvore", "Heap"], "correcta": 0}
+  {"id": 1, "topico": "pesquisa", "dificuldade": -1.5, "texto": "Que estrutura de dados é usada pela pesquisa em largura (BFS)?", "opcoes": ["Fila", "Pilha", "Lista ligada", "Heap"], "correcta": 0},
+  {"id": 2, "topico": "pesquisa", "dificuldade": -1.0, "texto": "Que estrutura de dados é usada pela pesquisa em profundidade (DFS)?", "opcoes": ["Pilha", "Fila", "Tabela hash", "Fila de prioridade"], "correcta": 0},
+  {"id": 3, "topico": "programacao", "dificuldade": -0.8, "texto": "Qual é o resultado de 2 + 3 * 4 em Python?", "opcoes": ["20", "14", "24", "10"], "correcta": 1},
+  {"id": 4, "topico": "python", "dificuldade": -0.5, "texto": "Qual palavra-chave define uma função em Python?", "opcoes": ["func", "function", "def", "define"], "correcta": 2},
+  {"id": 5, "topico": "ia", "dificuldade": -0.2, "texto": "Como se chama o conhecimento adquirido por um modelo a partir de dados?", "opcoes": ["Compilação", "Aprendizagem", "Virtualização", "Serialização"], "correcta": 1},
+  {"id": 6, "topico": "algoritmos", "dificuldade": 0.0, "texto": "Qual algoritmo encontra um caminho mínimo em grafos com pesos não negativos?", "opcoes": ["Bubble Sort", "Dijkstra", "Quick Sort", "Binary Search"], "correcta": 1},
+  {"id": 7, "topico": "ia", "dificuldade": 0.4, "texto": "Que técnica permite que uma rede neural corrija os seus pesos?", "opcoes": ["Backpropagation", "Hashing", "Tokenização", "Compressão"], "correcta": 0},
+  {"id": 8, "topico": "algoritmos", "dificuldade": 0.7, "texto": "Qual é a complexidade média do Quick Sort?", "opcoes": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"], "correcta": 1},
+  {"id": 9, "topico": "pesquisa", "dificuldade": 1.0, "texto": "Qual heurística é admissível num problema de rota se nunca sobrestimar o custo real?", "opcoes": ["Consistente", "Admissível", "Aleatória", "Greedy"], "correcta": 1},
+  {"id": 10, "topico": "python", "dificuldade": 1.2, "texto": "Qual é a complexidade média de pesquisa numa tabela hash bem dimensionada?", "opcoes": ["O(n)", "O(log n)", "O(1)", "O(n log n)"], "correcta": 2},
+  {"id": 11, "topico": "ia", "dificuldade": 1.5, "texto": "Em aprendizagem por reforço, qual componente define a recompensa obtida após uma ação?", "opcoes": ["Modelo", "Ambiente", "Otimizador", "Dataset"], "correcta": 1},
+  {"id": 12, "topico": "algoritmos", "dificuldade": 1.8, "texto": "Qual propriedade é obrigatória para uma heurística ser consistente?", "opcoes": ["h(n) = 0", "h(n) <= c(n,m) + h(m)", "h(n) > h(m)", "h(n) >= custo real"], "correcta": 1},
+  {"id": 13, "topico": "ia", "dificuldade": 2.0, "texto": "O que caracteriza o sobreajuste (overfitting)?", "opcoes": ["Bom ajuste só nos dados de treino", "Treino e teste perfeitos", "Capacidade insuficiente", "Sem dados de treino"], "correcta": 0},
+  {"id": 14, "topico": "pesquisa", "dificuldade": 2.3, "texto": "Num algoritmo A*, que função define a prioridade de um nó?", "opcoes": ["g(n) apenas", "h(n) apenas", "g(n) + h(n)", "c(n,m) - h(n)"], "correcta": 2}
 ]
