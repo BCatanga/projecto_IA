@@ -1,0 +1,5 @@
+[
+  {"id": 1, "topico": "pesquisa", "dificuldade": -1.0,
+   "texto": "Que estrutura usa a BFS?",
+   "opcoes": ["Fila", "Pilha", "Árvore", "Heap"], "correcta": 0}
+]
