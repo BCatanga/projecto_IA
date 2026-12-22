@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "online-96b42de0a68eecf5",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What is the main CPU is the Sega Mega Drive / Sega Genesis?",
+    "opcoes": [
+      "Zilog Z80",
+      "Yamaha YM2612",
+      "Motorola 68000",
+      "Intel 8088"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Motorola 68000».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-ffb8c406bd6ce3fc",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Linus Torvalds created which of these?",
+    "opcoes": [
+      "Linux",
+      "Microsoft Windows",
+      "Wikipedia",
+      "Python"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Linux».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-a7d0306439fca26e",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "If you were to code software in this language you'd only be able to type 0's and 1's.",
+    "opcoes": [
+      "Python",
+      "Binary",
+      "JavaScript",
+      "C++"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Binary».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-d786ad54d4130297",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "In computing, how many bits are in a nibble?",
+    "opcoes": [
+      "16",
+      "32",
+      "2",
+      "4"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «4».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-d7354c00200f45a2",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "What is the code name for the mobile operating system Android 7.0?",
+    "opcoes": [
+      "Jelly Bean",
+      "Nougat",
+      "Ice Cream Sandwich",
+      "Marshmallow"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Nougat».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-c4953298213dce3d",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "When Gmail first launched, how much storage did it provide for your email?",
+    "opcoes": [
+      "5GB",
+      "512MB",
+      "1GB",
+      "Unlimited"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «1GB».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-ed0df97d42d2c302",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "What is the maximum value of a 32-bit signed binary integer?",
+    "opcoes": [
+      "2,147,483,647",
+      "9,223,372,036,854,775,807",
+      "2048",
+      "255"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «2,147,483,647».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-c07577d5aea83b13",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What does the 'S' in the RSA encryption algorithm stand for?",
+    "opcoes": [
+      "Stable",
+      "Secure",
+      "Schottky",
+      "Shamir"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Shamir».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-776faeb62e6d707c",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "On a standard American QWERTY keyboard, what symbol will you enter if you hold the shift key and press 1?",
+    "opcoes": [
+      "Asterisk",
+      "Percent Sign",
+      "Exclamation Mark",
+      "Dollar Sign"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Exclamation Mark».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-0bc6e214f80b0945",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What was the first commerically available computer processor?",
+    "opcoes": [
+      "AMD AM386",
+      "Intel 486SX",
+      "Intel 4004",
+      "TMS 1000"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Intel 4004».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-932b66bdb68b789d",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What did the name of the Tor Anonymity Network orignially stand for?",
+    "opcoes": [
+      "The Ominous Router",
+      "The Orange Router",
+      "The Only Router",
+      "The Onion Router"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «The Onion Router».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-05a885a1fe57f007",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "The internet domain .fm is the country-code top-level domain for which Pacific Ocean island nation?",
+    "opcoes": [
+      "Tuvalu",
+      "Micronesia",
+      "Fiji",
+      "Marshall Islands"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Micronesia».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-2c03c6646fffe238",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "The Electron computer was released in Britain during 1983 for the home computing market, by which company?",
+    "opcoes": [
+      "Sinclair Research",
+      "Amstrad PLC",
+      "Commodore Business Machines",
+      "Acorn Computers"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Acorn Computers».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-2605d1892a6b1787",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "Which of the following physical typologies are used with Ethernet Networks?",
+    "opcoes": [
+      "Mesh",
+      "Star",
+      "Hex",
+      "Ring"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Star».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-54865479bedc98bb",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "What does the term USB stand for?",
+    "opcoes": [
+      "Unified Signal Bus",
+      "Universal Simtex Blot",
+      "Universal Serial Bus",
+      "Unityped Semtex Backer"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Universal Serial Bus».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-2ce5a23fbc320055",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "This mobile OS held the largest market share in 2012.",
+    "opcoes": [
+      "iOS",
+      "Symbian",
+      "Android",
+      "BlackBerry"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «iOS».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-b86020458488fed0",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "What does LTS stand for in the software market?",
+    "opcoes": [
+      "Long Term Support",
+      "Ludicrous Transfer Speed",
+      "Long Taco Service",
+      "Ludicrous Turbo Speed"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Long Term Support».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-61734092773d2781",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "What programming language was GitHub written in?",
+    "opcoes": [
+      "Ruby",
+      "JavaScript",
+      "Python",
+      "Lua"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Ruby».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-84c1cd6d91822765",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What does the acronym CDN stand for in terms of networking?",
+    "opcoes": [
+      "Compressed Data Network",
+      "Computational Data Network",
+      "Content Delivery Network",
+      "Content Distribution Network"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Content Delivery Network».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-f20eae670e3656fd",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "In CSS, which of these values CANNOT be used with the \"position\" property?",
+    "opcoes": [
+      "center",
+      "absolute",
+      "static",
+      "relative"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «center».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-1083f5bb843d1667",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "How many bits make up the significand portion of a single precision floating point number?",
+    "opcoes": [
+      "23",
+      "15",
+      "53",
+      "8"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «23».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-a5e1c4e6d11318d0",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "In any programming language, what is the most common way to iterate through an array?",
+    "opcoes": [
+      "'Do-while' loops",
+      "'For' loops",
+      "'If' Statements",
+      "'While' loops"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «'For' loops».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-ac47c2ba973f5437",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "Which SQL keyword is used to fetch data from a database?",
+    "opcoes": [
+      "SELECT",
+      "VALUES",
+      "INDEX",
+      "EXEC"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «SELECT».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-3679612a713398d4",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "In programming, what do you call functions with the same name but different implementations?",
+    "opcoes": [
+      "Overriding",
+      "Inheriting",
+      "Overloading",
+      "Abstracting"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Overloading».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-c346a0bb6988de1c",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "How many cores does the Intel i7-6950X have?",
+    "opcoes": [
+      "4",
+      "10",
+      "8",
+      "12"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «10».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-4410edeafc3f076b",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "In the programming language \"Python\", which of these statements would display the string \"Hello World\" correctly?",
+    "opcoes": [
+      "console.log(\"Hello World\")",
+      "echo \"Hello World\"",
+      "printf(\"Hello World\")",
+      "print(\"Hello World\")"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «print(\"Hello World\")».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-743659d9def16fbc",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What does AD stand for in relation to Windows Operating Systems?",
+    "opcoes": [
+      "Active Department",
+      "Automated Database",
+      "Active Directory",
+      "Alternative Drive"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Active Directory».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-5a5fa8c5bdbaaf5f",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "What does the Prt Sc button do?",
+    "opcoes": [
+      "Nothing",
+      "Closes all windows",
+      "Captures what's on the screen and copies it to your clipboard",
+      "Saves a .png file of what's on the screen in your screenshots folder in photos"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Captures what's on the screen and copies it to your clipboard».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-794abfd90cbc7090",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "Which of these is not a layer in the OSI model for data communications?",
+    "opcoes": [
+      "Application Layer",
+      "Transport Layer",
+      "Connection Layer",
+      "Physical Layer"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Connection Layer».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-85da6fc5bcef719d",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "What is the name of the process that sends one qubit of information using two bits of classical information?",
+    "opcoes": [
+      "Quantum Programming",
+      "Quantum Teleportation",
+      "Quantum Entanglement",
+      "Super Dense Coding"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Quantum Teleportation».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-9921d51a8eb87ebd",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "What was the name of the first Bulgarian personal computer?",
+    "opcoes": [
+      "Pravetz 82",
+      "IMKO-1",
+      "IZOT 1030",
+      "Pravetz 8D"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «IMKO-1».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-7c1615002cb4ab58",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "How long is an IPv6 address?",
+    "opcoes": [
+      "32 bits",
+      "128 bytes",
+      "64 bits",
+      "128 bits"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «128 bits».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-38544c22a36a58f2",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What does the DOS in Microsoft's first operating system \"MS-DOS\" stand for?",
+    "opcoes": [
+      "Dumb Operating System",
+      "Diskless Operating System",
+      "Driver Oriented System",
+      "Disk Operating System"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Disk Operating System».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-942633571db5916d",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "The computer OEM manufacturer Clevo, known for its Sager notebook line, is based in which country?",
+    "opcoes": [
+      "Germany",
+      "China (People's Republic of)",
+      "Taiwan",
+      "United States"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Taiwan».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-c786801379b06bc6",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": ".rs is the top-level domain for what country?",
+    "opcoes": [
+      "Rwanda",
+      "Russia",
+      "Serbia",
+      "Romania"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Serbia».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-b6b7eea2bc9899ee",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What is known as \"the brain\" of the Computer?",
+    "opcoes": [
+      "Motherboard",
+      "Graphics Processing Unit",
+      "Central Processing Unit",
+      "Keyboard"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Central Processing Unit».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-9d8d962f263e37b2",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "The numbering system with a radix of 16 is more commonly referred to as",
+    "opcoes": [
+      "Octal",
+      "Binary",
+      "Hexidecimal",
+      "Duodecimal"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Hexidecimal».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-021fab81ac4a354d",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "In networking, what does OSPF stand for?",
+    "opcoes": [
+      "Open Shortest Path First",
+      "Open Signal Path Finder",
+      "Order Sense Ping Find",
+      "Order State Part First"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Open Shortest Path First».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-2c888af57130f9ec",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "The Harvard architecture for micro-controllers added which additional bus?",
+    "opcoes": [
+      "Control",
+      "Instruction",
+      "Data",
+      "Address"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Instruction».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-f319327ca549b882",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Which coding language was the #1 programming language in terms of usage on GitHub in 2015?",
+    "opcoes": [
+      "C#",
+      "Python",
+      "JavaScript",
+      "PHP"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «JavaScript».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-fc3c6d782507e4a8",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "Which programming language shares its name with an island in Indonesia?",
+    "opcoes": [
+      "C",
+      "Java",
+      "Jakarta",
+      "Python"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Java».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-eb3ea2416bf20bfc",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "How many bytes are in a single Kibibyte?",
+    "opcoes": [
+      "2400",
+      "1000",
+      "1024",
+      "1240"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «1024».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-01c40bfdf5194ff8",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Which one of these is not an official development name for a Ubuntu release?",
+    "opcoes": [
+      "Mystic Mansion",
+      "Wily Werewolf",
+      "Trusty Tahr",
+      "Utopic Unicorn"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Mystic Mansion».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-263701752b1f719b",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "What type of sound chip does the Super Nintendo Entertainment System (SNES) have?",
+    "opcoes": [
+      "FM Synthesizer",
+      "ADPCM Sampler",
+      "PCM Sampler",
+      "Programmable Sound Generator (PSG)"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «ADPCM Sampler».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-4fd502c46b725e60",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "While Apple was formed in California, in which western state was Microsoft founded?",
+    "opcoes": [
+      "New Mexico",
+      "Washington",
+      "Colorado",
+      "Arizona"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «New Mexico».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-eb9560d3f0b7a6f8",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "What internet protocol was documented in RFC 1459?",
+    "opcoes": [
+      "HTTP",
+      "FTP",
+      "IRC",
+      "HTTPS"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «IRC».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-7e2b673bb0280d9d",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": ".at is the top-level domain for what country?",
+    "opcoes": [
+      "Australia",
+      "Argentina",
+      "Austria",
+      "Angola"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Austria».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-3271a8312ebabe93",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Laserjet and inkjet printers are both examples of what type of printer?",
+    "opcoes": [
+      "Daisywheel printer",
+      "Non-impact printer",
+      "Impact printer",
+      "Dot matrix printer"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Non-impact printer».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-faa4e0cfd8734753",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "What is the most preferred image format used for logos in the Wikimedia database?",
+    "opcoes": [
+      ".png",
+      ".gif",
+      ".svg",
+      ".jpeg"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «.svg».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-4bf6cadd8ec937b2",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "What is the name given to layer 4 of the Open Systems Interconnection (ISO) model?",
+    "opcoes": [
+      "Transport",
+      "Session",
+      "Network",
+      "Data link"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Transport».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-d0f6f4da641ad1bb",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "Which of these names was an actual codename for a cancelled Microsoft project?",
+    "opcoes": [
+      "Saturn",
+      "Enceladus",
+      "Neptune",
+      "Pollux"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Neptune».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-745bc7d776faad3e",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "What is the codename of the eighth generation Intel Core micro-architecture launched in October 2017?",
+    "opcoes": [
+      "Skylake",
+      "Broadwell",
+      "Sandy Bridge",
+      "Coffee Lake"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Coffee Lake».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-7ff165537dddda95",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "HTML is what type of language?",
+    "opcoes": [
+      "Markup Language",
+      "Scripting Language",
+      "Macro Language",
+      "Programming Language"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Markup Language».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-a35c7892ff2f37e5",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "What is the commonly used keyboard shortcut for the 'Copy' function on Windows OS?",
+    "opcoes": [
+      "Alt + X",
+      "Ctrl + C",
+      "Alt + C",
+      "Ctrl + X"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Ctrl + C».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-7ce696ff9d1194db",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What does \"LCD\" stand for?",
+    "opcoes": [
+      "Last Common Difference",
+      "Long Continuous Design",
+      "Language Control Design",
+      "Liquid Crystal Display"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Liquid Crystal Display».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-afb024404db57797",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "Lenovo acquired IBM's personal computer division, including the ThinkPad line of laptops and tablets, in what year?",
+    "opcoes": [
+      "2008",
+      "2005",
+      "1999",
+      "2002"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «2005».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-ffd5deb04776fd75",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Which of these programming languages is a low-level language?",
+    "opcoes": [
+      "Python",
+      "C#",
+      "Pascal",
+      "Assembly"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Assembly».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-857c0fe4ffe3d9f5",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "The name of technology company HP stands for what?",
+    "opcoes": [
+      "Howard Packmann",
+      "Husker-Pollosk",
+      "Hellman-Pohl",
+      "Hewlett-Packard"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Hewlett-Packard».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-5adcef2156c0139c",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What was the first Android version specifically optimized for tablets?",
+    "opcoes": [
+      "Eclair",
+      "Honeycomb",
+      "Marshmellow",
+      "Froyo"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Honeycomb».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-1270b07c1580be32",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What does the term GPU stand for?",
+    "opcoes": [
+      "Graphics Processing Unit",
+      "Graphite Producing Unit",
+      "Gaming Processor Unit",
+      "Graphical Proprietary Unit"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Graphics Processing Unit».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-b7009264f1566980",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "What port does HTTP run on?",
+    "opcoes": [
+      "80",
+      "53",
+      "23",
+      "443"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «80».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-3b83613485b3bdb7",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "In programming, the ternary operator is mostly defined with what symbol(s)?",
+    "opcoes": [
+      "if then",
+      "??",
+      "?",
+      "?:"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «?:».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-eaa1087bd68b1fdf",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What does RAID stand for?",
+    "opcoes": [
+      "Rapid Access for Indexed Devices",
+      "Range of Applications with Identical Designs",
+      "Redundant Array of Independent Disks",
+      "Randomized Abstract Identification Description"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Redundant Array of Independent Disks».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-bcc1a06e815adbf2",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "Which computer hardware device provides an interface for all other connected devices to communicate?",
+    "opcoes": [
+      "Hard Disk Drive",
+      "Central Processing Unit",
+      "Motherboard",
+      "Random Access Memory"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Motherboard».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  }
+]

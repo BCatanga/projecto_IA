@@ -19,15 +19,15 @@ from quiz.pesquisa import (
 
 class QuizArena(tk.Tk):
     CORES = {
-        "fundo": "#090D1F",
-        "painel": "#151A34",
-        "painel_alto": "#1D2445",
-        "destaque": "#7C4DFF",
-        "destaque_claro": "#A98AFF",
-        "texto": "#F7F8FF",
-        "cinzento": "#A9AED0",
-        "verde": "#43D9A3",
-        "vermelho": "#FF647C",
+        "fundo": "#0B1220",
+        "painel": "#111C2E",
+        "painel_alto": "#1D2D44",
+        "destaque": "#17A99A",
+        "destaque_claro": "#61E6D0",
+        "texto": "#F3F7FA",
+        "cinzento": "#A8B6C7",
+        "verde": "#5BE0A2",
+        "vermelho": "#FF6B7A",
         "ouro": "#FFC857",
     }
 
@@ -35,7 +35,7 @@ class QuizArena(tk.Tk):
         super().__init__()
         self.title("Quiz Arena")
         self.geometry("1040x760")
-        self.minsize(800, 640)
+        self.minsize(720, 480)
         self.configure(bg=self.CORES["fundo"])
 
         self.perguntas = self.carregar_perguntas()
@@ -96,7 +96,29 @@ class QuizArena(tk.Tk):
                          borderwidth=0)
 
     def criar_interface(self):
-        topo = tk.Frame(self, bg=self.CORES["fundo"], height=74)
+        area = tk.Frame(self, bg=self.CORES["fundo"])
+        area.pack(fill="both", expand=True)
+
+        self.canvas = tk.Canvas(
+            area, bg=self.CORES["fundo"], highlightthickness=0, borderwidth=0,
+        )
+        self.scroll_vertical = ttk.Scrollbar(
+            area, orient="vertical", command=self.canvas.yview,
+        )
+        self.canvas.configure(yscrollcommand=self.scroll_vertical.set)
+        self.scroll_vertical.pack(side="right", fill="y")
+        self.canvas.pack(side="left", fill="both", expand=True)
+
+        self.conteudo = tk.Frame(self.canvas, bg=self.CORES["fundo"])
+        self.item_conteudo = self.canvas.create_window(
+            (0, 0), window=self.conteudo, anchor="nw",
+        )
+        self.conteudo.bind("<Configure>", self.atualizar_regiao_rolagem)
+        self.canvas.bind("<Configure>", self.ajustar_largura_conteudo)
+        self.canvas.bind("<Enter>", self.ativar_roda_rato)
+        self.canvas.bind("<Leave>", self.desativar_roda_rato)
+
+        topo = tk.Frame(self.conteudo, bg=self.CORES["fundo"], height=74)
         topo.pack(fill="x", padx=34, pady=(20, 8))
         topo.pack_propagate(False)
 
@@ -116,7 +138,7 @@ class QuizArena(tk.Tk):
         linha = tk.Frame(topo, bg=self.CORES["destaque"], height=3)
         linha.pack(side="bottom", fill="x")
 
-        barra_online = tk.Frame(self, bg=self.CORES["painel_alto"], height=42)
+        barra_online = tk.Frame(self.conteudo, bg=self.CORES["painel_alto"], height=42)
         barra_online.pack(fill="x", padx=34, pady=(0, 10))
         barra_online.pack_propagate(False)
         self.estado_online = tk.Label(
@@ -133,15 +155,31 @@ class QuizArena(tk.Tk):
         )
         self.botao_online.pack(side="right", padx=8, pady=5)
 
-        painel = tk.Frame(self, bg=self.CORES["painel"])
+        painel = tk.Frame(self.conteudo, bg=self.CORES["painel"])
         painel.pack(fill="both", expand=True, padx=34, pady=(0, 24))
 
-        metricas = tk.Frame(painel, bg=self.CORES["painel"])
-        metricas.pack(fill="x", padx=28, pady=(20, 10))
+        hud_cabecalho = tk.Frame(painel, bg=self.CORES["painel"])
+        hud_cabecalho.pack(fill="x", padx=28, pady=(14, 0))
+        tk.Label(
+            hud_cabecalho, text="ESTATÍSTICAS DA PARTIDA",
+            bg=self.CORES["painel"], fg=self.CORES["cinzento"],
+            font=("Segoe UI", 9, "bold"),
+        ).pack(side="left")
+        self.botao_hud = tk.Button(
+            hud_cabecalho, text="− Recolher",
+            command=self.alternar_hud, bg=self.CORES["painel"],
+            fg=self.CORES["destaque_claro"], activebackground=self.CORES["painel"],
+            activeforeground=self.CORES["texto"], bd=0, cursor="hand2",
+            font=("Segoe UI", 9, "bold"),
+        )
+        self.botao_hud.pack(side="right")
 
-        self.pontos_label = self.criar_metrica(metricas, "PONTOS", "0", self.CORES["ouro"])
-        self.combo_label = self.criar_metrica(metricas, "COMBO", "x0", self.CORES["destaque_claro"])
-        self.nivel_label = self.criar_metrica(metricas, "NÍVEL", "0.00", self.CORES["verde"])
+        self.metricas = tk.Frame(painel, bg=self.CORES["painel"])
+        self.metricas.pack(fill="x", padx=28, pady=(10, 10))
+
+        self.pontos_label = self.criar_metrica(self.metricas, "PONTOS", "0", self.CORES["ouro"])
+        self.combo_label = self.criar_metrica(self.metricas, "COMBO", "x0", self.CORES["destaque_claro"])
+        self.nivel_label = self.criar_metrica(self.metricas, "NÍVEL", "0.00", self.CORES["verde"])
 
         self.categoria = tk.Label(painel, text="", bg=self.CORES["painel"],
                                   fg=self.CORES["destaque_claro"], font=("Segoe UI", 10, "bold"))
@@ -169,6 +207,38 @@ class QuizArena(tk.Tk):
         self.feedback = tk.Label(painel, text="", bg=self.CORES["painel"],
                                  fg=self.CORES["cinzento"], font=("Segoe UI", 12, "bold"), height=2)
         self.feedback.pack(fill="x", pady=(0, 12))
+
+    def atualizar_regiao_rolagem(self, _evento=None):
+        self.canvas.configure(scrollregion=self.canvas.bbox("all"))
+
+    def ajustar_largura_conteudo(self, evento):
+        self.canvas.itemconfigure(self.item_conteudo, width=evento.width)
+
+    def ativar_roda_rato(self, _evento=None):
+        self.bind_all("<MouseWheel>", self.rolar_roda_rato, add="+")
+        self.bind_all("<Button-4>", self.rolar_roda_linux, add="+")
+        self.bind_all("<Button-5>", self.rolar_roda_linux, add="+")
+
+    def desativar_roda_rato(self, _evento=None):
+        self.unbind_all("<MouseWheel>")
+        self.unbind_all("<Button-4>")
+        self.unbind_all("<Button-5>")
+
+    def rolar_roda_rato(self, evento):
+        if evento.delta:
+            unidades = -1 if evento.delta > 0 else 1
+            self.canvas.yview_scroll(unidades, "units")
+
+    def rolar_roda_linux(self, evento):
+        self.canvas.yview_scroll(-1 if evento.num == 4 else 1, "units")
+
+    def alternar_hud(self):
+        if self.metricas.winfo_manager():
+            self.metricas.pack_forget()
+            self.botao_hud.configure(text="+ Expandir")
+        else:
+            self.metricas.pack(fill="x", padx=28, pady=(10, 10), before=self.categoria)
+            self.botao_hud.configure(text="− Recolher")
 
     def ajustar_layout(self, evento):
         if evento.widget is self:
