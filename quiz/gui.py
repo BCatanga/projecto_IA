@@ -4,7 +4,8 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 from quiz.elo import actualizar
-from quiz.ronda import calcular_pontos, escolher_pergunta
+from quiz.ronda import MODO_CONFIG, calcular_pontos, escolher_por_modo
+from quiz.agentes import Bot, Tutor
 
 
 class QuizArena(tk.Tk):
@@ -36,6 +37,12 @@ class QuizArena(tk.Tk):
         self.usadas = []
         self.pergunta = None
         self.botoes = []
+        self.modo = "duelo"
+        self.tutor = Tutor()
+        self.bot = Bot(nivel=0.2)
+        self.pontos_bot = 0
+        self.combate_fechado = False
+        self.testes = []
 
         self.criar_estilo()
         self.criar_interface()
@@ -117,28 +124,55 @@ class QuizArena(tk.Tk):
         self.ronda = 0
         self.progresso_texto.configure(text="RONDA 0/10")
         self.progresso.configure(value=0)
-        self.categoria.configure(text="MODA: ARENA ADAPTATIVA")
-        self.pergunta_label.configure(text="Pronto para entrar na arena?")
-        self.feedback.configure(text="Responde a 10 perguntas. A dificuldade adapta-se ao teu desempenho.")
+        self.categoria.configure(text="ESCOLHE UM MODO")
+        self.pergunta_label.configure(text="Como queres usar a Quiz Arena?")
+        self.feedback.configure(text="Cada modo altera o Tutor, o Bot e a adaptação das perguntas.")
 
         for widget in self.opcoes_frame.winfo_children():
             widget.destroy()
 
-        iniciar = tk.Button(self.opcoes_frame, text="COMEÇAR BATALHA",
-                            command=self.reiniciar, bg=self.CORES["destaque"],
-                            fg=self.CORES["texto"], activebackground=self.CORES["destaque_claro"],
-                            activeforeground=self.CORES["texto"], bd=0, cursor="hand2",
-                            font=("Segoe UI", 13, "bold"), height=2)
-        iniciar.pack(fill="x", expand=True, padx=150, pady=35)
+        modos = [
+            ("diagnostico", "DIAGNÓSTICO", "Jogador novo • θ = 0 • adaptação rápida"),
+            ("duelo", "DUELO", "Jogador contra Bot • tempo e pontuação"),
+            ("estudo", "ESTUDO", "Pré-requisitos • explicações • 3 acertos seguidos"),
+            ("revisao", "REVISÃO", "Repetição de erros e tópicos relacionados"),
+            ("teste", "TESTE", "Bot contra Bot em vários níveis simulados"),
+        ]
+
+        for chave, nome, descricao in modos:
+            botao = tk.Button(
+                self.opcoes_frame,
+                text=f"{nome}\n{descricao}",
+                command=lambda m=chave: self.escolher_modo(m),
+                bg=self.CORES["painel_alto"], fg=self.CORES["texto"],
+                activebackground=self.CORES["destaque"], activeforeground=self.CORES["texto"],
+                bd=0, cursor="hand2", font=("Segoe UI", 11, "bold"), height=2,
+            )
+            botao.pack(fill="x", pady=4)
+
+    def escolher_modo(self, modo):
+        self.modo = modo
+        self.reiniciar()
 
     def reiniciar(self):
+        configuracao = MODO_CONFIG[self.modo]
         self.capacidade = 0.0
         self.pontos = 0
         self.sequencia = 0
         self.ronda = 0
         self.usadas = []
+        self.pontos_bot = 0
+        self.combate_fechado = False
+        self.tutor = Tutor()
+        self.bot = Bot(nivel=0.2)
+        self.testes = []
         self.atualizar_metricas()
-        self.proxima_pergunta()
+
+        if self.modo == "teste":
+            self.executar_teste_bot_contra_bot()
+        else:
+            self.categoria.configure(text=configuracao["rotulos"])
+            self.proxima_pergunta()
 
     def atualizar_metricas(self):
         self.pontos_label.configure(text=str(self.pontos))
@@ -151,7 +185,9 @@ class QuizArena(tk.Tk):
             self.mostrar_resultado()
             return
 
-        self.pergunta = escolher_pergunta(self.perguntas, self.capacidade, self.usadas)
+        self.pergunta = escolher_por_modo(
+            self.perguntas, self.capacidade, self.modo,
+            usadas=self.usadas, tutor=self.tutor, ronda=self.ronda)
         if self.pergunta is None:
             self.mostrar_resultado()
             return
@@ -181,6 +217,16 @@ class QuizArena(tk.Tk):
             botao.pack(fill="x", pady=6, ipady=4)
             self.botoes.append(botao)
 
+        if self.modo == "duelo":
+            self.bot.nivel = max(-2.5, min(2.5, self.capacidade + 0.15))
+            self.acao_bot = self.bot.jogar_ronda(self.pergunta, self.pontos_bot)
+            self.pontos_bot += calcular_pontos(
+                self.acao_bot["acertou"], self.pergunta["dificuldade"], 1,
+                self.acao_bot["tempo"])
+            self.feedback.configure(
+                text=f"BOT: força fixa {self.acao_bot['nivel_na_ronda']:+.2f} • responde em {self.acao_bot['tempo']:.1f}s • {self.pontos_bot} pontos",
+                fg=self.CORES["cinzento"])
+
     def responder(self, indice):
         for botao in self.botoes:
             botao.configure(state="disabled")
@@ -200,11 +246,61 @@ class QuizArena(tk.Tk):
             self.botoes[indice].configure(bg=self.CORES["vermelho"])
             self.botoes[correta].configure(bg=self.CORES["verde"])
 
+        configuracao = MODO_CONFIG[self.modo]
         self.capacidade, self.pergunta["dificuldade"] = actualizar(
-            self.capacidade, self.pergunta["dificuldade"], acertou)
+            self.capacidade, self.pergunta["dificuldade"], acertou,
+            k=configuracao["k"])
+
+        if self.modo in ("estudo", "revisao"):
+            self.tutor.registar_resposta(self.pergunta, acertou)
+            if acertou:
+                acertos = self.tutor.acertos_seguidos.get(self.pergunta["topico"], 0)
+                estado = f" • domínio: {acertos}/3"
+                if self.tutor.dominado(self.pergunta["topico"]):
+                    estado = " • tópico dominado!"
+            else:
+                estado = " • " + self.tutor.explicacao(self.pergunta)
+            self.feedback.configure(text=self.feedback.cget("text") + estado)
         self.atualizar_metricas()
         self.progresso.configure(value=self.ronda)
         self.after(900, self.proxima_pergunta)
+
+    def executar_teste_bot_contra_bot(self):
+        niveis = [-1.5, -0.5, 0.0, 0.5, 1.2, 2.0]
+        for numero, nivel in enumerate(niveis, 1):
+            capacidade = nivel
+            pontos = 0
+            bot = Bot(nivel=nivel, tempo_base=7.0)
+            for ronda in range(1, 11):
+                pergunta = escolher_por_modo(
+                    self.perguntas, capacidade, "teste", ronda=ronda,
+                    usadas=[])
+                resultado = bot.jogar_ronda(pergunta, pontos)
+                if resultado["acertou"]:
+                    pontos += calcular_pontos(True, pergunta["dificuldade"], 1,
+                                               resultado["tempo"])
+                capacidade, pergunta["dificuldade"] = actualizar(
+                    capacidade, pergunta["dificuldade"], resultado["acertou"])
+            erro = abs(capacidade - nivel)
+            self.testes.append({"nivel": nivel, "estimado": capacidade,
+                                "pontos": pontos, "erro": erro})
+
+        linhas = "\n".join(
+            f"θ real {item['nivel']:+.2f} → estimado {item['estimado']:+.2f} | erro {item['erro']:.2f}"
+            for item in self.testes
+        )
+        self.categoria.configure(text="TESTE BOT CONTRA BOT")
+        self.pergunta_label.configure(text="Simulação concluída", fg=self.CORES["ouro"])
+        self.feedback.configure(text=linhas, fg=self.CORES["texto"])
+
+        for widget in self.opcoes_frame.winfo_children():
+            widget.destroy()
+
+        repetir = tk.Button(self.opcoes_frame, text="EXECUTAR NOVAMENTE",
+                            command=self.reiniciar, bg=self.CORES["destaque"],
+                            fg=self.CORES["texto"], activebackground=self.CORES["destaque_claro"],
+                            bd=0, cursor="hand2", font=("Segoe UI", 12, "bold"), height=2)
+        repetir.pack(fill="x", expand=True, padx=150, pady=20)
 
     def mostrar_resultado(self):
         self.progresso.configure(value=10)

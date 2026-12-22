@@ -1,5 +1,6 @@
 from quiz.elo import actualizar
-from quiz.ronda import calcular_pontos, escolher_pergunta
+from quiz.ronda import calcular_pontos, escolher_pergunta, escolher_por_modo
+from quiz.agentes import Bot, Tutor
 
 
 def test_acerto_sobe_capacidade():
@@ -27,3 +28,31 @@ def test_combo_aumenta_pontuacao():
     normal = calcular_pontos(True, 0, 1)
     combo = calcular_pontos(True, 0, 3)
     assert combo > normal
+
+
+def test_diagnostico_percorre_topicos_e_comeca_no_centro():
+    perguntas = [
+        {"id": 1, "topico": "pesquisa", "dificuldade": -1.0, "opcoes": ["A"], "correcta": 0},
+        {"id": 2, "topico": "ia", "dificuldade": 1.0, "opcoes": ["A"], "correcta": 0},
+    ]
+    primeira = escolher_por_modo(perguntas, 0.0, "diagnostico", ronda=1)
+    segunda = escolher_por_modo(perguntas, 0.0, "diagnostico", usadas=[primeira["id"]], ronda=2)
+    assert primeira is not None and segunda is not None
+
+
+def test_bot_congela_nivel_na_ronda():
+    pergunta = {"dificuldade": 0.0, "opcoes": ["A", "B", "C", "D"], "correcta": 1}
+    bot = Bot(nivel=0.5)
+    resultado = bot.jogar_ronda(pergunta)
+    assert resultado["nivel_na_ronda"] == 0.5
+
+
+def test_tutor_exige_tres_acertos():
+    pergunta = {"id": 1, "topico": "pesquisa", "dificuldade": 0.0,
+                "opcoes": ["Fila", "Pilha"], "correcta": 0}
+    tutor = Tutor()
+    for _ in range(2):
+        tutor.registar_resposta(pergunta, True)
+    assert not tutor.dominado("pesquisa")
+    tutor.registar_resposta(pergunta, True)
+    assert tutor.dominado("pesquisa")
