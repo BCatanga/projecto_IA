@@ -122,7 +122,7 @@
   {
     "id": "online-ed0df97d42d2c302",
     "topico": "computacao",
-    "dificuldade": 1.5,
+    "dificuldade": 1.8229373995163394,
     "texto": "What is the maximum value of a 32-bit signed binary integer?",
     "opcoes": [
       "2,147,483,647",
@@ -1277,6 +1277,386 @@
       "algoritmos"
     ],
     "explicacao": "A resposta correta é «Motherboard».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-e86a501bffd31096",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "How many values can a single byte represent?",
+    "opcoes": [
+      "1024",
+      "256",
+      "1",
+      "8"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «256».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-9987fcda4e0586e6",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "Which of these is not a key value of Agile software development?",
+    "opcoes": [
+      "Comprehensive documentation",
+      "Responding to change",
+      "Individuals and interactions",
+      "Customer collaboration"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Comprehensive documentation».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-2589c163feaec1e3",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "In computing, what does MIDI stand for?",
+    "opcoes": [
+      "Modular Interface of Digital Instruments",
+      "Musical Instrument Data Interface",
+      "Musical Interface of Digital Instruments",
+      "Musical Instrument Digital Interface"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Musical Instrument Digital Interface».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-ba028b8c1d6cb918",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "Which kind of algorithm is Ron Rivest not famous for creating?",
+    "opcoes": [
+      "Asymmetric encryption",
+      "Secret sharing scheme",
+      "Hashing algorithm",
+      "Stream cipher"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Secret sharing scheme».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-5160aa57a8896b9d",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "What language does Node.js use?",
+    "opcoes": [
+      "JavaScript",
+      "Java Source",
+      "Joomla Source Code",
+      "Java"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «JavaScript».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-fdf4d8671c07932d",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Originally used in PCM adapters, what frequency is the standard for sampling audio in the Compact Disc Digital Audio format?",
+    "opcoes": [
+      "20.5 kHz",
+      "44.1 kHz",
+      "32.0 kHz",
+      "1.5 MHz"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «44.1 kHz».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-cd06eddd6d98c68d",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "The acronym \"RIP\" stands for which of these?",
+    "opcoes": [
+      "Routing Information Protocol",
+      "Runtime Instance Processes",
+      "Routine Inspection Protocol",
+      "Regular Interval Processes"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Routing Information Protocol».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-0cbf10f5ffc469a6",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "How many Hz does the video standard PAL support?",
+    "opcoes": [
+      "50",
+      "60",
+      "59",
+      "25"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «50».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-3e391c20ddae0d72",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "What five letter word is the motto of the IBM Computer company?",
+    "opcoes": [
+      "Logic",
+      "Think",
+      "Click",
+      "Pixel"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Think».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-c91b8fc7aeb7d349",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "Who invented the \"Spanning Tree Protocol\"?",
+    "opcoes": [
+      "Paul Vixie",
+      "Radia Perlman",
+      "Michael Roberts",
+      "Vint Cerf"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Radia Perlman».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-d5fa4a8b9e625716",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Whistler was the codename of this Microsoft Operating System.",
+    "opcoes": [
+      "Windows 95",
+      "Windows 2000",
+      "Windows XP",
+      "Windows 7"
+    ],
+    "correcta": 2,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Windows XP».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-7808c7252ebf6d74",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "Which data structure does FILO apply to?",
+    "opcoes": [
+      "Queue",
+      "Heap",
+      "Tree",
+      "Stack"
+    ],
+    "correcta": 3,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Stack».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-e3340ef7d856a723",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Nvidia's headquarters are based in which Silicon Valley city?",
+    "opcoes": [
+      "Santa Clara",
+      "Mountain View",
+      "Cupertino",
+      "Palo Alto"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Santa Clara».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-4637b60cbb394045",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "The Windows OS was delevoped by which company?",
+    "opcoes": [
+      "Microsoft",
+      "Apple",
+      "Nokia",
+      "IBM"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Microsoft».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-d4da87bfdba47013",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "Which of the following languages is used as a scripting language in the Unity 3D game engine?",
+    "opcoes": [
+      "C#",
+      "C++",
+      "Java",
+      "Objective-C"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «C#».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-1b04d6455022e7eb",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "In computing terms, typically what does CLI stand for?",
+    "opcoes": [
+      "Command Line Interface",
+      "Common Language Interface",
+      "Control Line Interface",
+      "Common Language Input"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Command Line Interface».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-409606d5bd28eb4f",
+    "topico": "computacao",
+    "dificuldade": 0.5,
+    "texto": "How fast is USB 3.1 Gen 2 theoretically?",
+    "opcoes": [
+      "5 Gb/s",
+      "10 Gb/s",
+      "1 Gb/s",
+      "8 Gb/s"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «10 Gb/s».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-5357425adf01cb82",
+    "topico": "computacao",
+    "dificuldade": -0.5,
+    "texto": "The C programming language was created by this American computer scientist.",
+    "opcoes": [
+      "al-Khwārizmī",
+      "Dennis Ritchie",
+      "Willis Ware",
+      "Tim Berners Lee"
+    ],
+    "correcta": 1,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «Dennis Ritchie».",
+    "fonte": "Open Trivia Database — categoria Science: Computers"
+  },
+  {
+    "id": "online-c58fbedc36205e04",
+    "topico": "computacao",
+    "dificuldade": 1.5,
+    "texto": "According to DeMorgan's Theorem, the Boolean expression (AB)' is equivalent to:",
+    "opcoes": [
+      "A' + B'",
+      "AB' + AB",
+      "A'B'",
+      "A'B + B'A"
+    ],
+    "correcta": 0,
+    "prerequisitos": [],
+    "relacionados": [
+      "programacao",
+      "algoritmos"
+    ],
+    "explicacao": "A resposta correta é «A' + B'».",
     "fonte": "Open Trivia Database — categoria Science: Computers"
   }
 ]

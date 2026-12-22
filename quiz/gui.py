@@ -63,6 +63,8 @@ class QuizArena(tk.Tk):
         self.pontos_bot = 0
         self.combate_fechado = False
         self.testes = []
+        self.timer_handle = None
+        self.next_question_handle = None
 
         self.criar_estilo()
         self.criar_interface()
@@ -126,6 +128,16 @@ class QuizArena(tk.Tk):
                  fg=self.CORES["texto"], font=("Segoe UI", 22, "bold")).pack(side="left")
         tk.Label(topo, text="ARENA", bg=self.CORES["fundo"],
                  fg=self.CORES["destaque_claro"], font=("Segoe UI", 22, "bold")).pack(side="left")
+
+        self.botao_menu = tk.Button(
+            topo, text="←  MENU",
+            command=self.voltar_menu,
+            bg=self.CORES["painel_alto"], fg=self.CORES["texto"],
+            activebackground=self.CORES["destaque"],
+            activeforeground=self.CORES["texto"], bd=0, cursor="hand2",
+            font=("Segoe UI", 9, "bold"), padx=12, pady=6,
+        )
+        self.botao_menu.pack(side="left", padx=(22, 0), pady=(10, 0))
 
         self.progresso_texto = tk.Label(topo, text="RONDA 0/10", bg=self.CORES["fundo"],
                                         fg=self.CORES["cinzento"], font=("Segoe UI", 10, "bold"))
@@ -307,12 +319,18 @@ class QuizArena(tk.Tk):
         self.after(150, self.verificar_resultados_pesquisa)
 
     def mostrar_inicio(self):
+        self.cancelar_callbacks_partida()
         self.ronda = 0
         self.progresso_texto.configure(text="RONDA 0/10")
         self.progresso.configure(value=0)
+        self.tempo_label.configure(text="")
+        self.tempo_barra.configure(value=20)
+        self.pergunta_label.configure(fg=self.CORES["texto"])
+        self.atualizar_metricas()
         self.categoria.configure(text="ESCOLHE UM MODO")
         self.pergunta_label.configure(text="Como queres usar a Quiz Arena?")
         self.feedback.configure(text="Cada modo altera o Tutor, o Bot e a adaptação das perguntas.")
+        self.canvas.yview_moveto(0)
 
         for widget in self.opcoes_frame.winfo_children():
             widget.destroy()
@@ -344,6 +362,20 @@ class QuizArena(tk.Tk):
         self.opcoes_frame.grid_columnconfigure(0, weight=1)
         self.opcoes_frame.grid_columnconfigure(1, weight=1)
 
+    def cancelar_callbacks_partida(self):
+        for nome in ("timer_handle", "next_question_handle"):
+            callback = getattr(self, nome)
+            if callback is not None:
+                try:
+                    self.after_cancel(callback)
+                except tk.TclError:
+                    pass
+                setattr(self, nome, None)
+
+    def voltar_menu(self):
+        self.resposta_submetida = True
+        self.mostrar_inicio()
+
     def escolher_modo(self, modo):
         self.modo = modo
         self.reiniciar()
@@ -374,6 +406,7 @@ class QuizArena(tk.Tk):
         self.nivel_label.configure(text=f"{self.capacidade:+.2f}")
 
     def proxima_pergunta(self):
+        self.next_question_handle = None
         self.ronda += 1
         total_rondas = MODO_CONFIG[self.modo]["rondas"]
         if self.ronda > total_rondas:
@@ -433,6 +466,7 @@ class QuizArena(tk.Tk):
                 fg=self.CORES["cinzento"])
 
     def atualizar_temporizador(self):
+        self.timer_handle = None
         if self.resposta_submetida:
             return
         restante = max(0.0, 20.0 - (time.monotonic() - self.inicio_resposta))
@@ -444,12 +478,15 @@ class QuizArena(tk.Tk):
         if restante <= 0:
             self.responder(None)
             return
-        self.after(100, self.atualizar_temporizador)
+        self.timer_handle = self.after(100, self.atualizar_temporizador)
 
     def responder(self, indice):
         if self.resposta_submetida:
             return
         self.resposta_submetida = True
+        if self.timer_handle is not None:
+            self.after_cancel(self.timer_handle)
+            self.timer_handle = None
         segundos = time.monotonic() - self.inicio_resposta
         for botao in self.botoes:
             botao.configure(state="disabled")
@@ -491,7 +528,7 @@ class QuizArena(tk.Tk):
             self.feedback.configure(text=self.feedback.cget("text") + estado)
         self.atualizar_metricas()
         self.progresso.configure(value=self.ronda)
-        self.after(900, self.proxima_pergunta)
+        self.next_question_handle = self.after(900, self.proxima_pergunta)
 
     def executar_teste_bot_contra_bot(self):
         niveis = [-1.5, -0.5, 0.0, 0.5, 1.2, 2.0]
