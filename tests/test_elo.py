@@ -1,6 +1,11 @@
 from quiz.elo import actualizar
 from quiz.ronda import calcular_pontos, escolher_pergunta, escolher_por_modo
 from quiz.agentes import Bot, Tutor
+from quiz.pesquisa import (
+    carregar_cache,
+    guardar_cache,
+    interpretar_resposta,
+)
 
 
 def test_acerto_sobe_capacidade():
@@ -56,3 +61,38 @@ def test_tutor_exige_tres_acertos():
     assert not tutor.dominado("pesquisa")
     tutor.registar_resposta(pergunta, True)
     assert tutor.dominado("pesquisa")
+
+
+def test_converte_pergunta_online_e_remove_duplicados():
+    payload = {
+        "response_code": 0,
+        "results": [{
+            "question": "What%20is%20CPU%3F",
+            "correct_answer": "Central%20Processing%20Unit",
+            "incorrect_answers": ["Random%20Access%20Memory", "Graphics%20Card", "Power%20Supply"],
+            "difficulty": "easy",
+        }],
+    }
+
+    novas = interpretar_resposta(payload)
+    repetidas = interpretar_resposta(payload, {novas[0]["id"]})
+
+    assert len(novas) == 1
+    assert novas[0]["texto"] == "What is CPU?"
+    assert novas[0]["opcoes"][novas[0]["correcta"]] == "Central Processing Unit"
+    assert novas[0]["dificuldade"] == -0.5
+    assert repetidas == []
+
+
+def test_cache_online_persiste_perguntas(tmp_path):
+    caminho = tmp_path / "data" / "perguntas_online.json"
+    perguntas = [{
+        "id": "online-1",
+        "texto": "O que é uma CPU?",
+        "opcoes": ["A", "B", "C", "D"],
+        "correcta": 0,
+    }]
+
+    guardar_cache(caminho, perguntas)
+
+    assert carregar_cache(caminho) == perguntas

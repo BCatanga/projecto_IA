@@ -1,11 +1,20 @@
 import json
+import queue
 import tkinter as tk
+import time
 from pathlib import Path
-from tkinter import messagebox, ttk
+from threading import Thread
+from tkinter import ttk
 
 from quiz.elo import actualizar
 from quiz.ronda import MODO_CONFIG, calcular_pontos, escolher_por_modo
 from quiz.agentes import Bot, Tutor
+from quiz.pesquisa import (
+    ErroPesquisaPerguntas,
+    buscar_perguntas,
+    carregar_cache,
+    guardar_cache,
+)
 
 
 class QuizArena(tk.Tk):
@@ -25,11 +34,22 @@ class QuizArena(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Quiz Arena")
-        self.geometry("900x650")
-        self.minsize(760, 580)
+        self.geometry("1040x760")
+        self.minsize(800, 640)
         self.configure(bg=self.CORES["fundo"])
 
         self.perguntas = self.carregar_perguntas()
+        self.raiz_projeto = Path(__file__).resolve().parent.parent
+        self.cache_online = self.raiz_projeto / "data" / "perguntas_online.json"
+        self.erro_cache = ""
+        try:
+            self.perguntas_online = carregar_cache(self.cache_online)
+        except ErroPesquisaPerguntas as erro:
+            self.perguntas_online = []
+            self.erro_cache = str(erro)
+        self.perguntas.extend(self.perguntas_online)
+        self.fila_pesquisa = queue.Queue()
+        self.pesquisa_em_curso = False
         self.capacidade = 0.0
         self.pontos = 0
         self.sequencia = 0
@@ -46,7 +66,20 @@ class QuizArena(tk.Tk):
 
         self.criar_estilo()
         self.criar_interface()
+        self.bind("<Configure>", self.ajustar_layout)
         self.mostrar_inicio()
+        if self.erro_cache:
+            self.estado_online.configure(
+                text=f"Cache inválido • perguntas locais disponíveis • {self.erro_cache}",
+                fg=self.CORES["ouro"],
+            )
+        else:
+            self.estado_online.configure(
+                text=f"Local/cache • {len(self.perguntas)} perguntas disponíveis",
+                fg=self.CORES["cinzento"],
+            )
+        self.after(350, self.iniciar_busca_online)
+        self.after(100, self.verificar_resultados_pesquisa)
 
     def criar_estilo(self):
         estilo = ttk.Style(self)
@@ -55,6 +88,11 @@ class QuizArena(tk.Tk):
                          troughcolor=self.CORES["painel_alto"],
                          background=self.CORES["destaque_claro"],
                          thickness=10,
+                         borderwidth=0)
+        estilo.configure("Arena.Timer.Horizontal.TProgressbar",
+                         troughcolor=self.CORES["painel_alto"],
+                         background=self.CORES["verde"],
+                         thickness=8,
                          borderwidth=0)
 
     def criar_interface(self):
@@ -78,8 +116,25 @@ class QuizArena(tk.Tk):
         linha = tk.Frame(topo, bg=self.CORES["destaque"], height=3)
         linha.pack(side="bottom", fill="x")
 
+        barra_online = tk.Frame(self, bg=self.CORES["painel_alto"], height=42)
+        barra_online.pack(fill="x", padx=34, pady=(0, 10))
+        barra_online.pack_propagate(False)
+        self.estado_online = tk.Label(
+            barra_online, text="", bg=self.CORES["painel_alto"],
+            fg=self.CORES["cinzento"], font=("Segoe UI", 9, "bold"),
+        )
+        self.estado_online.pack(side="left", padx=14)
+        self.botao_online = tk.Button(
+            barra_online, text="＋  BUSCAR PERGUNTAS",
+            command=self.iniciar_busca_online, bg=self.CORES["destaque"],
+            fg=self.CORES["texto"], activebackground=self.CORES["destaque_claro"],
+            activeforeground=self.CORES["texto"], bd=0, cursor="hand2",
+            font=("Segoe UI", 9, "bold"), padx=12,
+        )
+        self.botao_online.pack(side="right", padx=8, pady=5)
+
         painel = tk.Frame(self, bg=self.CORES["painel"])
-        painel.pack(fill="both", expand=True, padx=34, pady=(12, 34))
+        painel.pack(fill="both", expand=True, padx=34, pady=(0, 24))
 
         metricas = tk.Frame(painel, bg=self.CORES["painel"])
         metricas.pack(fill="x", padx=28, pady=(20, 10))
@@ -92,9 +147,20 @@ class QuizArena(tk.Tk):
                                   fg=self.CORES["destaque_claro"], font=("Segoe UI", 10, "bold"))
         self.categoria.pack(pady=(18, 8))
 
+        self.tempo_label = tk.Label(
+            painel, text="", bg=self.CORES["painel"],
+            fg=self.CORES["verde"], font=("Segoe UI", 10, "bold"),
+        )
+        self.tempo_label.pack()
+        self.tempo_barra = ttk.Progressbar(
+            painel, style="Arena.Timer.Horizontal.TProgressbar",
+            length=320, maximum=20, value=20,
+        )
+        self.tempo_barra.pack(pady=(4, 8))
+
         self.pergunta_label = tk.Label(painel, text="", bg=self.CORES["painel"],
                                        fg=self.CORES["texto"], font=("Segoe UI", 20, "bold"),
-                                       wraplength=760, justify="center", height=3)
+                                       wraplength=850, justify="center", height=4)
         self.pergunta_label.pack(fill="x", padx=45, pady=(4, 18))
 
         self.opcoes_frame = tk.Frame(painel, bg=self.CORES["painel"])
@@ -103,6 +169,11 @@ class QuizArena(tk.Tk):
         self.feedback = tk.Label(painel, text="", bg=self.CORES["painel"],
                                  fg=self.CORES["cinzento"], font=("Segoe UI", 12, "bold"), height=2)
         self.feedback.pack(fill="x", pady=(0, 12))
+
+    def ajustar_layout(self, evento):
+        if evento.widget is self:
+            self.pergunta_label.configure(
+                wraplength=max(420, self.winfo_width() - 190))
 
     def criar_metrica(self, pai, titulo, valor, cor):
         caixa = tk.Frame(pai, bg=self.CORES["painel_alto"])
@@ -120,6 +191,51 @@ class QuizArena(tk.Tk):
         with open(caminho, encoding="utf-8") as ficheiro:
             return json.load(ficheiro)
 
+    def iniciar_busca_online(self):
+        if self.pesquisa_em_curso:
+            return
+        self.pesquisa_em_curso = True
+        self.botao_online.configure(state="disabled", text="A BUSCAR...")
+        self.estado_online.configure(text="A ligar à base de perguntas de informática...")
+
+        def procurar():
+            try:
+                novas = buscar_perguntas(self.perguntas)
+                cache_ids = {pergunta["id"] for pergunta in self.perguntas_online}
+                cache_atualizado = self.perguntas_online + [
+                    pergunta for pergunta in novas if pergunta["id"] not in cache_ids
+                ]
+                guardar_cache(self.cache_online, cache_atualizado)
+                self.fila_pesquisa.put((novas, None))
+            except ErroPesquisaPerguntas as erro:
+                self.fila_pesquisa.put(([], str(erro)))
+
+        Thread(target=procurar, name="quiz-question-fetch", daemon=True).start()
+
+    def verificar_resultados_pesquisa(self):
+        try:
+            novas, erro = self.fila_pesquisa.get_nowait()
+        except queue.Empty:
+            self.after(150, self.verificar_resultados_pesquisa)
+            return
+
+        self.pesquisa_em_curso = False
+        self.botao_online.configure(state="normal", text="＋  BUSCAR PERGUNTAS")
+        if erro:
+            self.estado_online.configure(
+                text=f"Offline • a usar {len(self.perguntas)} perguntas locais/cache • {erro}",
+                fg=self.CORES["ouro"],
+            )
+        else:
+            self.perguntas.extend(novas)
+            self.perguntas_online.extend(novas)
+            self.estado_online.configure(
+                text=f"Online • {len(self.perguntas)} perguntas disponíveis • "
+                     f"{len(novas)} novas obtidas",
+                fg=self.CORES["verde"],
+            )
+        self.after(150, self.verificar_resultados_pesquisa)
+
     def mostrar_inicio(self):
         self.ronda = 0
         self.progresso_texto.configure(text="RONDA 0/10")
@@ -132,23 +248,31 @@ class QuizArena(tk.Tk):
             widget.destroy()
 
         modos = [
-            ("diagnostico", "DIAGNÓSTICO", "Jogador novo • θ = 0 • adaptação rápida"),
-            ("duelo", "DUELO", "Jogador contra Bot • tempo e pontuação"),
-            ("estudo", "ESTUDO", "Pré-requisitos • explicações • 3 acertos seguidos"),
-            ("revisao", "REVISÃO", "Repetição de erros e tópicos relacionados"),
-            ("teste", "TESTE", "Bot contra Bot em vários níveis simulados"),
+            ("diagnostico", "01  DIAGNÓSTICO", "Descobre o teu nível inicial com perguntas variadas."),
+            ("duelo", "02  DUELO", "Enfrenta o Bot e acompanha pontos e combo."),
+            ("estudo", "03  ESTUDO", "Aprende por pré-requisitos com explicações do Tutor."),
+            ("revisao", "04  REVISÃO", "Volta aos teus erros e reforça tópicos relacionados."),
+            ("teste", "05  TESTE", "Compara níveis reais e estimados numa simulação."),
         ]
 
-        for chave, nome, descricao in modos:
+        for indice, (chave, nome, descricao) in enumerate(modos):
             botao = tk.Button(
                 self.opcoes_frame,
                 text=f"{nome}\n{descricao}",
                 command=lambda m=chave: self.escolher_modo(m),
                 bg=self.CORES["painel_alto"], fg=self.CORES["texto"],
                 activebackground=self.CORES["destaque"], activeforeground=self.CORES["texto"],
-                bd=0, cursor="hand2", font=("Segoe UI", 11, "bold"), height=2,
+                bd=0, cursor="hand2", font=("Segoe UI", 11, "bold"),
+                height=4, wraplength=380, justify="left", anchor="w", padx=18,
             )
-            botao.pack(fill="x", pady=4)
+            botao.grid(row=indice // 2, column=indice % 2, sticky="nsew",
+                       padx=7, pady=7)
+            botao.bind("<Enter>", lambda evento, widget=botao:
+                       widget.configure(bg=self.CORES["destaque"]))
+            botao.bind("<Leave>", lambda evento, widget=botao:
+                       widget.configure(bg=self.CORES["painel_alto"]))
+        self.opcoes_frame.grid_columnconfigure(0, weight=1)
+        self.opcoes_frame.grid_columnconfigure(1, weight=1)
 
     def escolher_modo(self, modo):
         self.modo = modo
@@ -181,7 +305,8 @@ class QuizArena(tk.Tk):
 
     def proxima_pergunta(self):
         self.ronda += 1
-        if self.ronda > 10:
+        total_rondas = MODO_CONFIG[self.modo]["rondas"]
+        if self.ronda > total_rondas:
             self.mostrar_resultado()
             return
 
@@ -193,11 +318,16 @@ class QuizArena(tk.Tk):
             return
 
         self.usadas.append(self.pergunta["id"])
-        self.progresso_texto.configure(text=f"RONDA {self.ronda}/10")
+        self.progresso_texto.configure(text=f"RONDA {self.ronda}/{total_rondas}")
+        self.progresso.configure(maximum=total_rondas)
         self.progresso.configure(value=self.ronda - 1)
-        self.categoria.configure(text=self.pergunta["topico"].upper())
+        fonte = " • ONLINE" if self.pergunta.get("fonte") else ""
+        self.categoria.configure(text=f"{self.pergunta['topico'].upper()}{fonte}")
         self.pergunta_label.configure(text=self.pergunta["texto"])
         self.feedback.configure(text="Escolhe uma opção", fg=self.CORES["cinzento"])
+        self.resposta_submetida = False
+        self.inicio_resposta = time.monotonic()
+        self.atualizar_temporizador()
 
         for widget in self.opcoes_frame.winfo_children():
             widget.destroy()
@@ -215,6 +345,11 @@ class QuizArena(tk.Tk):
                 font=("Segoe UI", 12, "bold"), height=2,
             )
             botao.pack(fill="x", pady=6, ipady=4)
+            botao.bind("<Enter>", lambda evento, widget=botao:
+                       widget.configure(bg=self.CORES["destaque"]))
+            botao.bind("<Leave>", lambda evento, widget=botao:
+                       widget.configure(bg=self.CORES["painel_alto"])
+                       if str(widget["state"]) == "normal" else None)
             self.botoes.append(botao)
 
         if self.modo == "duelo":
@@ -227,14 +362,33 @@ class QuizArena(tk.Tk):
                 text=f"BOT: força fixa {self.acao_bot['nivel_na_ronda']:+.2f} • responde em {self.acao_bot['tempo']:.1f}s • {self.pontos_bot} pontos",
                 fg=self.CORES["cinzento"])
 
+    def atualizar_temporizador(self):
+        if self.resposta_submetida:
+            return
+        restante = max(0.0, 20.0 - (time.monotonic() - self.inicio_resposta))
+        self.tempo_barra.configure(value=restante)
+        self.tempo_label.configure(
+            text=f"⏱  {restante:04.1f}s",
+            fg=self.CORES["vermelho"] if restante <= 5 else self.CORES["verde"],
+        )
+        if restante <= 0:
+            self.responder(None)
+            return
+        self.after(100, self.atualizar_temporizador)
+
     def responder(self, indice):
+        if self.resposta_submetida:
+            return
+        self.resposta_submetida = True
+        segundos = time.monotonic() - self.inicio_resposta
         for botao in self.botoes:
             botao.configure(state="disabled")
 
-        acertou = indice == self.pergunta["correcta"]
+        acertou = indice is not None and indice == self.pergunta["correcta"]
         if acertou:
             self.sequencia += 1
-            ganho = calcular_pontos(True, self.pergunta["dificuldade"], self.sequencia)
+            ganho = calcular_pontos(
+                True, self.pergunta["dificuldade"], self.sequencia, segundos)
             self.pontos += ganho
             self.feedback.configure(text=f"ACERTASTE!  +{ganho} pontos", fg=self.CORES["verde"])
             self.botoes[indice].configure(bg=self.CORES["verde"])
@@ -242,8 +396,12 @@ class QuizArena(tk.Tk):
             self.sequencia = 0
             correta = self.pergunta["correcta"]
             resposta_certa = chr(65 + correta)
-            self.feedback.configure(text=f"ERRASTE!  Resposta certa: {resposta_certa}", fg=self.CORES["vermelho"])
-            self.botoes[indice].configure(bg=self.CORES["vermelho"])
+            prefixo = "TEMPO ESGOTADO!" if indice is None else "ERRASTE!"
+            self.feedback.configure(
+                text=f"{prefixo}  Resposta certa: {resposta_certa}",
+                fg=self.CORES["vermelho"])
+            if indice is not None:
+                self.botoes[indice].configure(bg=self.CORES["vermelho"])
             self.botoes[correta].configure(bg=self.CORES["verde"])
 
         configuracao = MODO_CONFIG[self.modo]
@@ -303,7 +461,8 @@ class QuizArena(tk.Tk):
         repetir.pack(fill="x", expand=True, padx=150, pady=20)
 
     def mostrar_resultado(self):
-        self.progresso.configure(value=10)
+        total_rondas = MODO_CONFIG[self.modo]["rondas"]
+        self.progresso.configure(maximum=total_rondas, value=total_rondas)
         self.progresso_texto.configure(text="ARENA CONCLUÍDA")
 
         if self.pontos >= 1800:
